@@ -23,10 +23,12 @@
     "linked_in": "req.body.linked_in", <br />
     "github": "req.body.github" }<br />
 **Responses**
-Response         content type
-Code	         Description
-200              okay
-405	         User already exists
+Response content type: *application/json*
+
+| Response Code|       Description     |
+|--------------|:---------------------:|
+| 200          |    okay               |
+| 405	       |    User already exists|
 
 
 ### create or find new users
@@ -52,7 +54,14 @@ Code	         Description
     "photo": "req.body.photo", <br />
     "linked_in": "req.body.linked_in", <br />
     "github": "req.body.github" }<br />
-**Expected output**: "okay" for successful run (200)<br />
+
+**Responses**
+Response content type: *application/json*
+
+| Response Code|       Description     |
+|--------------|:---------------------:|
+| 200          |    okay               |
+| 400	       |   Invalid Input|
 
 ### update a single usesr
 **Type**: POST<br />
@@ -86,19 +95,13 @@ Code	         Description
     "type": "instructor", <br />
     "github": "req.body.github" }(200) <br />
 
-### get all users
-**Type**: GET <br />
-**URL**: http://Localhost:8000/api/users <br />
-**Prams**: None <br />
-**Request Body**: None<br />
-**Example**: <br \>
-[{   "name": "dano", <br />
-    "bio": "uoft cs", <br />
-    "email": "3370sohail@gmail.com", <br />
-    "photo": "req.body.photo", <br />
-    "linked_in": "req.body.linked_in", <br />
-    "type": "instructor", <br />
-    "github": "req.body.github" }, ....] (200) <br />
+**Responses**
+Response content type: *application/json*
+
+| Response Code|       Description     |
+|--------------|:---------------------:|
+| 200          |    okay               |
+| 400	       |   Invalid Input|
 
 ### get a single user info
 **Type**: GET <br />
@@ -114,6 +117,14 @@ Code	         Description
     "type": "instructor", <br />
     "github": "req.body.github" } <br />
 
+**Responses**
+Response content type: *application/json*
+
+| Response Code|       Description     |
+|--------------|:---------------------:|
+| 200          |    okay               |
+| 404	       |   User Not Found|
+
 ### remove a single user
 **Type**: POST<br />
 **URL**: http://Localhost:8000/api/user/remove<br />
@@ -124,7 +135,13 @@ Code	         Description
 **Example**: <br />
 {   "id": 1 }<br />
 
-**Expected output**: "user deleted" for successful run (200)<br />
+**Responses**
+Response content type: *application/json*
+
+| Response Code|       Description     |
+|--------------|:---------------------:|
+| 200          |    okay               |
+| 404	       |   User Not Found|
 
 # login routes 
  TODO
@@ -162,6 +179,13 @@ Code	         Description
     "is_admin": true, <br />
     "status": approved, <br />
  }<br />
+**Responses**
+Response content type: *application/json*
+
+| Response Code|       Description     |
+|--------------|:---------------------:|
+| default|    successful operation    |
+
 
   ### update a project 
 **Type**: POST <br />
@@ -188,6 +212,14 @@ Code	         Description
     "url": "req.body.photo", <br />
     "github": "req.body.github" }<br />
 
+**Responses**
+Response content type: *application/json*
+
+| Response Code|       Description     |
+|--------------|:---------------------:|
+| 200          |    okay               |
+| 400	       |   Invalid Input|
+
   ### update a project status 
 **Type**: POST <br />
 **URL**: http://Localhost:8000/api/project/:project/:status <br />
@@ -209,8 +241,14 @@ Code	         Description
 {"id": int(required) }<br />
 **Example**: <br />
 { "id": 3 } <br />
-**Expected Output**: "projected deleted" for successful delete<br />
 
+**Responses**
+Response content type: *application/json*
+
+| Response Code|       Description     |
+|--------------|:---------------------:|
+| 200          |    projected deleted|
+| 400	       |   Invalid Input|
 
   ### gets all projects
 **Type**: GET <br />
@@ -229,6 +267,14 @@ Code	         Description
     "is_admin": true, <br />
     "status": approved, <br />
  }, ........]<br />
+
+**Responses**
+Response content type: *application/json*
+
+| Response Code|       Description     |
+|--------------|:---------------------:|
+| default      |    successful operation |
+
 
   ### gets all approved or unapproved projects or rejected
 **Type**: GET <br />
@@ -357,3 +403,5 @@ Code	         Description
     "project_id" : 4 (required) <br />
     "is_admin" : true<br />
     "status": "approved"}<br />
+
+***
