@@ -22,7 +22,12 @@
     "photo": "req.body.photo", <br />
     "linked_in": "req.body.linked_in", <br />
     "github": "req.body.github" }<br />
-**Expected output**: okay or errors if user already exists (200)
+**Responses**
+Response         content type
+Code	         Description
+200              okay
+405	         User already exists
+
 
 ### create or find new users
 **Type**: POST <br />
