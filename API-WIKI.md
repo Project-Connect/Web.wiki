@@ -293,6 +293,16 @@ Response content type: *application/json*
     "status": approved, <br />
  }, ........]<br />
 
+**Responses**
+Response content type: *application/json*
+
+| Response Code|       Description     |
+|--------------|:---------------------:|
+| 200          |    projected deleted|
+| 400	       |   Invalid status|
+
+
+
   ### get a single project
 **Type**: GET <br />
 **URL**: http://Localhost:8000/api/project/:projectId <br />
@@ -310,98 +320,12 @@ Response content type: *application/json*
     "status": approved, <br />
  }
 
+**Responses**
+Response content type: *application/json*
 
-# user_associations routes 
-### add a new user to a project
-**Type**: POST<br />
-**URL**: http://Localhost:8000/api/user_associations/add <br />
-**Prams**: None <br />
-**Request Body**: <br />
-{   "user_id" : Int(required) <br />
-    "project_id" : Int (required)
-    "is_admin" : Boolean(required) <br />
-    "status": values ['approved', 'unapproved', 'rejected'] }<br />
-**Example**: <br />
-{   "user_id" :  1 (required) <br />
-    "project_id" : 3 (required)
-    "is_admin" : True <br />
-    "status": "unapproved"} <br />
-**Expected output: ** <br />
-{   "user_id" :  1 (required) <br />
-    "project_id" : 3 (required)
-    "is_admin" : True <br />
-    "status": "unapproved"} <br />
+| Response Code|       Description     |
+|--------------|:---------------------:|
+| 200          |    okay               |
+| 404	       |   Project Not Found|
 
-### get all users associations for a project (equal to getting all users for a project)
-**Type**: GET <br />
-**URL**: http://Localhost:8000/api/user_associations/project/:project <br />
-**Prams**: id <br />
-**Request Body**: None <br />
-**Example**: <br />
-[{   "user_id" :  1 (required) <br />
-    "project_id" : 3 (required)
-    "is_admin" : True <br />
-    "status": "unapproved"}, ...... ] <br />
 
-### get all users for a project that have been approved, unapproved or rejected
-**Type**: GET <br />
-**URL**: http://Localhost:8000/api/user_associations/project/:project/:status <br />
-**Prams**: id, status : values ['approved', 'unapproved', 'rejected'] <br />
-**Request Body**: None <br />
-**Example**: <br />
-[{   "user_id" :  1 (required) <br />
-    "project_id" : 3 (required)
-    "is_admin" : True <br />
-    "status": "unapproved"}, ...... ] <br />
-
-### get all users associations for a User (equal to getting all projects a User is a part off)
-**Type**: GET <br />
-**URL**: http://Localhost:8000/api/user_associations/user/:user <br />
-**Prams**: user id <br />
-**Request Body**: None <br />
-**Example**: <br />
-[{   "user_id" :  1 (required) <br />
-    "project_id" : 3 (required)
-    "is_admin" : True <br />
-    "status": "unapproved"}, ...... ] <br />
-
-### get all users associations a user is not a part (equal to getting all projects a user is not apart of)
-**Type**: GET <br />
-**URL**: http://Localhost:8000/api/user_associations/user/:user/not <br />
-**Prams**: user id <br />
-**Request Body**: None <br />
-**Example**: <br />
-[{   "user_id" :  1 (required) <br />
-    "project_id" : 3 (required)
-    "is_admin" : True <br />
-    "status": "unapproved"}, ...... ] <br />
-
-### update user associations status
-**Type**: POST <br />
-**URL**: http://Localhost:8000/api/user_associations/update/:status <br />
-**Prams**: status ['approved', 'unapproved', 'rejected'] <br />
-**Request Body**:
-{   "user_id" :  1 (required) <br />
-    "project_id" : 3 (required) <br />
-    "admin_id" : 3 (is admin of project the project) } <br />
-**Expected output**: <br />
-{   "user_id" :  1 (required) <br />
-    "project_id" : 3 (required) <br />
-    "is_admin" : true<br />
-    "status": "approved"}<br />
-
-### instructor update user associations status (user THiS)
-**Type**: POST <br />
-**URL**: http://Localhost:8000/api/user_associations/update/:status <br />
-**Prams**: status ['approved', 'unapproved', 'rejected'] <br />
-**Request Body**:
-{   "user_id" :  1 (required) <br />
-    "project_id" : 3 (required)
-    "instructor_id" : 3 } <br />
-**Expected output**: <br />
-{   "user_id" :  2 (required) <br />
-    "project_id" : 4 (required) <br />
-    "is_admin" : true<br />
-    "status": "approved"}<br />
-
-***
